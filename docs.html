@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table With Ada - User Guide & Platform Overview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0EA5E9;
+            --deep-blue: #1E40AF;
+            --light-blue: #F0F9FF;
+            --dark-blue: #0284C7;
+            --gradient-blue: linear-gradient(135deg, #0EA5E9 0%, #1E40AF 100%);
+            --white: #FFFFFF;
+            --gray-light: #F8FAFC;
+            --gray-medium: #E2E8F0;
+            --gray-dark: #64748B;
+            --gray-darker: #1E293B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+            --shadow-lg: 0 20px 40px rgba(14, 165, 233, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-darker);
+            background-color: var(--light-blue);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: var(--gradient-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-blue);
+            background-color: var(--light-blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            box-shadow: var(--shadow-lg);
+            border-radius: 0 0 12px 12px;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .mobile-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--gray-darker);
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--deep-blue);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        /* Table of Contents */
+        .toc-sidebar {
+            position: sticky;
+            top: 120px;
+            align-self: start;
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .toc-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .toc-link {
+            text-decoration: none;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .toc-number {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .content-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .section-icon {
+            background: var(--gradient-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: var(--light-blue);
+            border-left: 4px solid var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--light-blue);
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid var(--gray-medium);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            background: var(--gradient-blue);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .comparison-table th {
+            background: var(--deep-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-blue);
+        }
+
+        .check-mark {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .x-mark {
+            color: #EF4444;
+            font-weight: bold;
+        }
+
+        /* Step by Step */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: var(--light-blue);
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .step-number {
+            background: var(--gradient-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* FAQ */
+        .faq-container {
+            margin: 2rem 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            font-weight: 600;
+            color: var(--deep-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--light-blue);
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Platform Cards */
+        .platform-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .platform-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+        }
+
+        .platform-card.current {
+            border-color: var(--success);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .current-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--success);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 0 0 0 10px;
+        }
+
+        .platform-card.future {
+            border-color: var(--warning);
+        }
+
+        .future-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--warning);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 0 0 0 10px;
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-blue);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .toc-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+                order: -1;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .platform-cards {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .desktop-nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 4rem 0;
+                margin-bottom: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .header-content {
+                position: relative;
+            }
+
+            .mobile-menu {
+                position: absolute;
+                top: 100%;
+                left: -20px;
+                right: -20px;
+                background: white;
+                border-radius: 0 0 12px 12px;
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+
+            .content-section {
+                padding: 2rem 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .platform-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .steps-container {
+                gap: 1.5rem;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .step-number {
+                align-self: center;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.8rem;
+                min-width: 150px;
+            }
+
+            .toc-sidebar {
+                padding: 1.2rem;
+                position: static;
+                margin-bottom: 2rem;
+                order: -1;
+            }
+
+            .toc-title {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+
+            .toc-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.5rem;
+            }
+
+            .toc-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .toc-number {
+                margin-right: 5px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .content-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .feature-title {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .step {
+                padding: 1.2rem;
+            }
+
+            .step-number {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .platform-card {
+                padding: 1.5rem;
+            }
+
+            .platform-icon {
+                font-size: 2.5rem;
+            }
+
+            .toc-sidebar {
+                padding: 1rem;
+            }
+
+            .toc-list {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-box {
+                padding: 1.2rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .mobile-menu {
+                left: -15px;
+                right: -15px;
+                padding: 0.8rem;
+            }
+
+            .mobile-menu a {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            .header-content {
+                padding: 0 5px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* Enhanced animations and interactions */
+        .feature-card,
+        .platform-card,
+        .step {
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+        }
+
+        /* Improved accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for better accessibility */
+        .btn:focus,
+        .nav-link:focus,
+        .toc-link:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+
+            .hero,
+            .toc-sidebar,
+            footer,
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Animation for section numbers */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .toc-link.active .toc-number {
+            animation: pulse 2s infinite;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                Table With Ada
+            </a>
+
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#what-is" class="nav-link active">Home</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#get-started" class="nav-link">Get Started</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="index.html" class="nav-link"
+                            style="background: var(--primary-blue); color: white; border-radius: 20px; padding: 8px 16px;">
+                            <i class="fas fa-arrow-left" style="margin-right: 5px;"></i>Back to Pitch
+                        </a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#what-is" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#get-started" class="nav-link">Get Started</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="index.html" class="nav-link"
+                        style="background: var(--primary-blue); color: white; border-radius: 8px; margin-top: 10px;">
+                        <i class="fas fa-arrow-left" style="margin-right: 5px;"></i>Back to Pitch Deck
+                    </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Your Digital Table Banking Revolution</h1>
+            <p>Table With Ada brings the trusted tradition of community savings groups into the digital age with
+                blockchain transparency and security. Accessible via web and USSD today, with mobile app coming soon!
+            </p>
+            <div class="cta-buttons">
+                <a href="#get-started" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Get Started Now
+                </a>
+                <a href="#what-is" class="btn btn-secondary">
+                    <i class="fas fa-book"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Table of Contents -->
+            <aside class="toc-sidebar">
+                <h2 class="toc-title">
+                    <i class="fas fa-list-ol"></i> Table of Contents
+                </h2>
+                <ul class="toc-list">
+                    <li class="toc-item">
+                        <a href="#what-is" class="toc-link">
+                            <span class="toc-number">1</span>
+                            What Is Table With Ada?
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#mission-vision" class="toc-link">
+                            <span class="toc-number">2</span>
+                            Mission & Vision
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#traditional-banking" class="toc-link">
+                            <span class="toc-number">3</span>
+                            Traditional Table Banking
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#our-solution" class="toc-link">
+                            <span class="toc-number">4</span>
+                            Our Digital Solution
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#features" class="toc-link">
+                            <span class="toc-number">5</span>
+                            Features & Benefits
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#get-started" class="toc-link">
+                            <span class="toc-number">6</span>
+                            How to Get Started
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#creating-tables" class="toc-link">
+                            <span class="toc-number">7</span>
+                            Creating & Joining Tables
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#platform-access" class="toc-link">
+                            <span class="toc-number">8</span>
+                            Platform Access
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#blockchain-benefits" class="toc-link">
+                            <span class="toc-number">9</span>
+                            Blockchain Benefits
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#security" class="toc-link">
+                            <span class="toc-number">10</span>
+                            Security & Trust
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#faq" class="toc-link">
+                            <span class="toc-number">11</span>
+                            FAQ
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#contact" class="toc-link">
+                            <span class="toc-number">12</span>
+                            Contact & Support
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Content Sections -->
+            <main class="content-main">
+                <!-- Section 1 -->
+                <section id="what-is" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h2 class="section-title">What Is Table With Ada?</h2>
+                    </div>
+                    <p class="section-subtitle">The Future of Community Banking</p>
+                    <p><strong>Table With Ada</strong> is a revolutionary digital platform that brings the trusted
+                        tradition of table banking into the modern digital age. We combine the community trust of
+                        traditional savings groups with the transparency and security of blockchain technology.</p>
+
+                    <div class="highlight-box">
+                        <p><strong>In Simple Terms:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Digital Table Banking:</strong> Like your community savings group, but online
+                            </li>
+                            <li><strong>Blockchain-Powered:</strong> Every transaction is secure, transparent, and
+                                verifiable</li>
+                            <li><strong>Accessible Everywhere:</strong> Available via web and USSD today, mobile app
+                                coming soon</li>
+                            <li><strong>Automated & Fair:</strong> Smart contracts ensure everyone follows the rules
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="feature-title">For Communities</h3>
+                            <p>Community savings groups, small business cooperatives, and investment clubs</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3 class="feature-title">For Families</h3>
+                            <p>Family savings circles, educational funds, and emergency savings pools</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3 class="feature-title">For Everyone</h3>
+                            <p>Anyone who wants transparent, secure group savings with trusted partners</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="mission-vision" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h2 class="section-title">Our Mission & Vision</h2>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Mission Statement</h3>
+                        <p><em>"To empower communities worldwide with transparent, accessible, and secure digital
+                                financial tools that build trust, credit, and financial independence."</em></p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Vision</h3>
+                        <p><em>"A world where every person has access to fair, transparent financial services,
+                                regardless of their location or economic status."</em></p>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; color: var(--deep-blue);">Core Values:</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="feature-title">Transparency</h3>
+                            <p>Every transaction is visible to all members</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Trust</h3>
+                            <p>Built on blockchain's immutable record-keeping</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h3 class="feature-title">Inclusion</h3>
+                            <p>Designed for everyone, including the unbanked</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="traditional-banking" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h2 class="section-title">How Traditional Table Banking Works</h2>
+                    </div>
+
+                    <p class="section-subtitle">The Beautiful Tradition</p>
+                    <p>Traditional table banking (also called "savings groups" or "merry-go-rounds") has been helping
+                        communities for generations:</p>
+
+                    <div class="steps-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>Group Formation</h3>
+                                <p>Friends, family, or community members gather to form a savings group</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>Regular Meetings</h3>
+                                <p>Weekly or monthly in-person meetings at a designated location</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>Cash Contributions</h3>
+                                <p>Each member brings physical cash to contribute to the group fund</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h3>Manual Record-Keeping</h3>
+                                <p>Transactions recorded in a notebook or remembered by group members</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div>
+                                <h3>Payout Rotation</h3>
+                                <p>One member receives the full pot each cycle according to predetermined order</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-bottom: 10px; color: #EF4444;">The Challenges:</h3>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Security Risks:</strong> Carrying and storing cash</li>
+                            <li><strong>Transparency Issues:</strong> Manual records can be unclear or disputed</li>
+                            <li><strong>Geographic Limits:</strong> Must meet in person</li>
+                            <li><strong>Time-Consuming:</strong> Regular meetings take time away from work/family</li>
+                            <li><strong>Limited Access:</strong> Only local members can participate</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="our-solution" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h2 class="section-title">How Table With Ada Transforms It</h2>
+                    </div>
+
+                    <p class="section-subtitle">The Digital Revolution</p>
+                    <p>We keep everything that makes table banking great while solving its challenges with modern
+                        technology.</p>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Traditional Table Banking</th>
+                                <th>Table With Ada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="x-mark">✗</span> Cash in envelopes</td>
+                                <td><span class="check-mark">✓</span> Digital transactions</td>
+                            </tr>
+                            <tr>
+                                <td><span class="x-mark">✗</span> Notebook records</td>
+                                <td><span class="check-mark">✓</span> Blockchain verification</td>
+                            </tr>
+                            <tr>
+                                <td><span class="x-mark">✗</span> In-person meetings</td>
+                                <td><span class="check-mark">✓</span> Web & USSD access</td>
+                            </tr>
+                            <tr>
+                                <td><span class="x-mark">✗</span> Local members only</td>
+                                <td><span class="check-mark">✓</span> Global participation</td>
+                            </tr>
+                            <tr>
+                                <td><span class="x-mark">✗</span> Manual calculations</td>
+                                <td><span class="check-mark">✓</span> Automated fairness</td>
+                            </tr>
+                            <tr>
+                                <td><span class="x-mark">✗</span> Trust in individuals</td>
+                                <td><span class="check-mark">✓</span> Trust in technology</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="features" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h2 class="section-title">Key Features & Benefits</h2>
+                    </div>
+
+                    <h3 style="margin: 2rem 0 1rem; color: var(--deep-blue);">✨ Core Features:</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h3 class="feature-title">Digital Table Creation</h3>
+                            <p>Create savings groups in minutes via web or USSD</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3 class="feature-title">Smart Contract Automation</h3>
+                            <p>Automatic contribution reminders and fair payout distribution</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="feature-title">Transparent Records</h3>
+                            <p>Every transaction visible to all members on blockchain</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Multi-Access Design</h3>
+                            <p>Web and USSD access today, mobile app coming soon</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="feature-title">Credit Building</h3>
+                            <p>Good participation builds your credit score for future opportunities</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="feature-title">Global Connectivity</h3>
+                            <p>Connect with diaspora members worldwide in the same table</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h3 style="margin-bottom: 1rem; color: var(--deep-blue);">🎯 Key Benefits:</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card" style="background: white;">
+                                <h3 class="feature-title" style="color: var(--success);">For Individuals</h3>
+                                <ul style="margin-top: 10px; padding-left: 20px;">
+                                    <li>Build savings with community support</li>
+                                    <li>Establish credit through regular contributions</li>
+                                    <li>Enhanced security compared to cash</li>
+                                    <li>Connect globally with diaspora members</li>
+                                    <li>Financial tracking and insights</li>
+                                </ul>
+                            </div>
+                            <div class="feature-card" style="background: white;">
+                                <h3 class="feature-title" style="color: var(--success);">For Groups</h3>
+                                <ul style="margin-top: 10px; padding-left: 20px;">
+                                    <li>Strengthen trust with transparent operations</li>
+                                    <li>Save time with automated processes</li>
+                                    <li>Easy management through digital tools</li>
+                                    <li>Flexible rules to suit your needs</li>
+                                    <li>Dispute resolution through clear records</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="get-started" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h2 class="section-title">How to Get Started</h2>
+                    </div>
+
+                    <p class="section-subtitle">Simple 4-Step Setup</p>
+
+                    <div class="steps-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3>Choose Your Access Method</h3>
+                                <p><strong>Web:</strong> Visit tablewithada.com in your browser<br>
+                                    <strong>USSD:</strong> Dial *384*928# on your mobile phone (shared code)
+                                </p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3>Register Your Account</h3>
+                                <p>Create account with phone number and basic details. Complete simple verification
+                                    process.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3>Verify Your Identity</h3>
+                                <p>Upload ID document for verification. This ensures security for all members.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h3>Fund Your Account & Explore</h3>
+                                <p>Add funds via mobile money or bank transfer. Browse public tables or create your own.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="creating-tables" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h2 class="section-title">Creating & Joining Tables</h2>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--deep-blue);">Creating a New Table:</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--success);">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <h3 class="feature-title">Savings Table</h3>
+                            <p>Regular contributions with rotating payouts</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--success);">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3 class="feature-title">Investment Table</h3>
+                            <p>Pool funds for group investments and projects</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--success);">
+                                <i class="fas fa-first-aid"></i>
+                            </div>
+                            <h3 class="feature-title">Emergency Table</h3>
+                            <p>Quick access funds for urgent needs</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Set Your Table Rules:</h3>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Contribution Amount:</strong> How much each member contributes per cycle</li>
+                            <li><strong>Frequency:</strong> Weekly, bi-weekly, or monthly contributions</li>
+                            <li><strong>Payout Order:</strong> Random, fixed, or need-based distribution</li>
+                            <li><strong>Table Size:</strong> 5-50 members recommended</li>
+                            <li><strong>Start Date:</strong> When contributions begin</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 1.5rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Joining an Existing Table:</h3>
+                        <ol style="margin-left: 20px;">
+                            <li>Receive invitation link/code from table admin</li>
+                            <li>Review table rules and members</li>
+                            <li>Accept invitation via web or USSD</li>
+                            <li>Make your first contribution</li>
+                            <li>Start participating immediately</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 8: Platform Access (Updated Section) -->
+                <section id="platform-access" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h2 class="section-title">Platform Access & Availability</h2>
+                    </div>
+
+                    <p class="section-subtitle">Access Table With Ada Through Multiple Channels</p>
+
+                    <div class="platform-cards">
+                        <!-- Web Platform Card -->
+                        <div class="platform-card current">
+                            <div class="current-badge">Available Now</div>
+                            <div class="platform-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <h3>Web Platform</h3>
+                            <p>Access Table With Ada through any web browser at <strong>tablewithada.com</strong>. Full
+                                functionality with user-friendly interface.</p>
+                            <div style="margin-top: 1rem;">
+                                <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+                                    <i class="fas fa-external-link-alt"></i> Access Web Platform
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- USSD Platform Card -->
+                        <div class="platform-card current">
+                            <div class="current-badge">Available Now*</div>
+                            <div class="platform-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>USSD Service</h3>
+                            <p>Dial <strong>*384*928#</strong> on any mobile phone (shared USSD code). Basic
+                                functionality for feature phones and areas with limited internet.</p>
+                            <p style="font-size: 0.9rem; color: var(--warning); margin-top: 10px;">
+                                <i class="fas fa-info-circle"></i> Currently on shared code - dedicated USSD coming soon
+                            </p>
+                        </div>
+
+                        <!-- Mobile App Card -->
+                        <div class="platform-card future">
+                            <div class="future-badge">Coming Soon</div>
+                            <div class="platform-icon">
+                                <i class="fas fa-mobile"></i>
+                            </div>
+                            <h3>Mobile Application</h3>
+                            <p>Native iOS and Android apps with enhanced features, push notifications, and offline
+                                capabilities. Currently in development.</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9rem;"
+                                    onclick="notifyMe()">
+                                    <i class="fas fa-bell"></i> Notify Me When Ready
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Our Development Roadmap:</h3>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Phase 1 (Current):</strong> Web platform and shared USSD code operational</li>
+                            <li><strong>Phase 2 (Q3 2024):</strong> Dedicated USSD shortcode and enhanced USSD features
+                            </li>
+                            <li><strong>Phase 3 (Q4 2024):</strong> Mobile app launch for iOS and Android</li>
+                            <li><strong>Phase 4 (2025):</strong> Advanced features and international expansion</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Section 9 -->
+                <section id="blockchain-benefits" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h2 class="section-title">Understanding Blockchain Benefits</h2>
+                    </div>
+
+                    <p class="section-subtitle">What Is Blockchain?</p>
+                    <p>Think of blockchain as a <strong>digital ledger that everyone can see but nobody can
+                            change</strong>. Like a shared Google Doc that keeps permanent records of all transactions.
+                    </p>
+
+                    <div class="feature-grid" style="margin-top: 2rem;">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--deep-blue);">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="feature-title">Absolute Transparency</h3>
+                            <p>Every transaction recorded permanently. All members can verify contributions with no
+                                hidden fees or changes.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--deep-blue);">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Unbreakable Security</h3>
+                            <p>Transactions secured by advanced cryptography. No single point of failure. Funds
+                                protected 24/7.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--deep-blue);">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3 class="feature-title">Automated Fairness</h3>
+                            <p>Smart contracts enforce rules without human bias. Timely automatic payouts with
+                                consistent rule application.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">No Technical Knowledge Needed!</h3>
+                        <p>You don't need to understand blockchain technology to use Table With Ada. We handle all the
+                            complex parts—you just enjoy the benefits of transparency, security, and fairness!</p>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section id="security" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h2 class="section-title">Security & Trust</h2>
+                    </div>
+
+                    <p class="section-subtitle">Your Security Is Our Priority</p>
+
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--deep-blue);">Multi-Layer Protection:</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: #10B981;">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h3 class="feature-title">Account Security</h3>
+                            <p>Two-factor authentication, phone verification, session timeouts, and device management.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: #10B981;">
+                                <i class="fas fa-vault"></i>
+                            </div>
+                            <h3 class="feature-title">Fund Security</h3>
+                            <p>Bank-grade encryption, multi-signature approvals for large transactions, and insurance
+                                protection.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: #10B981;">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Transaction Security</h3>
+                            <p>Real-time fraud monitoring, suspicious activity alerts, transaction limits, and
+                                withdrawal confirmations.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Transparency Promise:</h3>
+                        <ul style="margin-left: 20px;">
+                            <li>Clear fee structure with no hidden charges</li>
+                            <li>Open about how we make money</li>
+                            <li>Regular security audits published for community review</li>
+                            <li>Community feedback incorporated into platform improvements</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 11: FAQ -->
+                <section id="faq" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h2 class="section-title">Frequently Asked Questions</h2>
+                    </div>
+
+                    <div class="faq-container">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                Is Table With Ada safe?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes! We use bank-level security combined with blockchain technology. Your funds are
+                                    protected by multiple security layers including encryption, two-factor
+                                    authentication, and real-time fraud monitoring.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                Do I need to understand cryptocurrency?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>No! You can use traditional payment methods like mobile money and bank transfers. We
+                                    handle the blockchain complexity behind the scenes. You get all the benefits without
+                                    needing to understand the technology.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                How can I access Table With Ada?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Currently available via:
+                                    <br><strong>Web:</strong> tablewithada.com
+                                    <br><strong>USSD:</strong> Dial *384*928# (shared code)
+                                    <br>Mobile apps for iOS and Android are coming soon!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                How much does it cost?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Basic table creation is free. We charge a small transparent fee (0.5-1%) on
+                                    transactions to maintain and improve the platform. There are no hidden charges.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 5 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                What if a member doesn't contribute?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Smart contracts automatically handle this. Non-contributing members may be excluded
+                                    from payouts or removed from the table based on your pre-set rules. The system
+                                    ensures fairness for all contributing members.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 6 -->
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                Can I participate in multiple tables?
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Absolutely! You can join or create as many tables as you can manage. Each table
+                                    operates independently with its own rules and members.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 12 -->
+                <section id="contact" class="content-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h2 class="section-title">Contact & Support</h2>
+                    </div>
+
+                    <p class="section-subtitle">We're Here to Help!</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3 class="feature-title">Email Support</h3>
+                            <p>support@tablewithada.com</p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">Response within 24 hours</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3 class="feature-title">Phone Support</h3>
+                            <p>+254 700 000 000</p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">Mon-Fri, 9 AM-6 PM EAT</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="feature-title">Live Chat</h3>
+                            <p>Available on web platform</p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">24/7 chatbot + human support</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 10px; color: var(--deep-blue);">Community Resources:</h3>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Online Tutorials:</strong> Step-by-step guides on our website</li>
+                            <li><strong>Video Demos:</strong> Visual walkthroughs on YouTube</li>
+                            <li><strong>Community Forum:</strong> Connect with other users</li>
+                            <li><strong>Webinars:</strong> Weekly training sessions</li>
+                            <li><strong>Local Workshops:</strong> In-person training in major cities</li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-table"></i> Table With Ada
+                    </div>
+                    <p>Building Financial Communities, One Table at a Time. Bringing transparency and security to
+                        traditional table banking through blockchain technology.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#what-is">What Is Table With Ada?</a></li>
+                        <li><a href="#features">Features & Benefits</a></li>
+                        <li><a href="#get-started">Get Started</a></li>
+                        <li><a href="#platform-access">Platform Access</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR Compliance</a></li>
+                        <li><a href="#">Security Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Access Table With Ada</h3>
+                    <ul>
+                        <li><strong>Web:</strong> tablewithada.com</li>
+                        <li><strong>USSD:</strong> *384*928#</li>
+                        <li><strong>Mobile App:</strong> Coming Soon</li>
+                        <li><strong>Email:</strong> hello@tablewithada.com</li>
+                        <li><strong>Phone:</strong> +254 700 000 000</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 Table With Ada. All rights reserved. Version 1.0 • Last Updated: June 2024</p>
+                <p style="margin-top: 5px; font-size: 0.8rem;">Table With Ada - Building Financial Communities, One
+                    Table at a Time 💙</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const isActive = mobileMenu.classList.contains('active');
+
+            if (isActive) {
+                // Hide menu
+                mobileMenu.style.opacity = '0';
+                mobileMenu.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenu.style.display = 'none';
+                }, 300);
+                this.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                // Show menu
+                mobileMenu.style.display = 'block';
+                mobileMenu.classList.add('active');
+                // Force reflow
+                mobileMenu.offsetHeight;
+                mobileMenu.style.opacity = '1';
+                mobileMenu.style.transform = 'translateY(0)';
+                this.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const header = document.querySelector('header');
+
+            if (!header.contains(event.target) && mobileMenu.classList.contains('active')) {
+                mobileMenu.style.opacity = '0';
+                mobileMenu.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenu.style.display = 'none';
+                }, 300);
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                    if (mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+
+                    // Scroll to element
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    // Update TOC active link
+                    document.querySelectorAll('.toc-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === targetId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // FAQ toggle functionality
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('i').className = 'fas fa-chevron-down';
+                }
+            });
+
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            icon.className = answer.classList.contains('active')
+                ? 'fas fa-chevron-up'
+                : 'fas fa-chevron-down';
+        }
+
+        // Intersection Observer for section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Update TOC active link based on scroll position
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.toc-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+
+                    // Update nav active link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all content sections
+        document.querySelectorAll('.content-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Notify Me function for mobile app
+        function notifyMe() {
+            const email = prompt("Enter your email address to be notified when our mobile app launches:");
+            if (email) {
+                alert(`Thank you! We'll notify you at ${email} when our mobile app is ready.`);
+                // In a real implementation, you would send this to your backend
+            }
+        }
+
+        // Highlight current platform access
+        window.addEventListener('load', function () {
+            // Animate hero text
+            const heroTitle = document.querySelector('.hero h1');
+            const heroText = document.querySelector('.hero p');
+
+            setTimeout(() => {
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }, 300);
+
+            setTimeout(() => {
+                heroText.style.opacity = '1';
+                heroText.style.transform = 'translateY(0)';
+            }, 600);
+
+            // Initial styles for animation
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = 'translateY(20px)';
+            heroTitle.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+
+            heroText.style.opacity = '0';
+            heroText.style.transform = 'translateY(20px)';
+            heroText.style.transition = 'opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s';
+        });
+
+        // Update active TOC link on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('.content-section');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            if (currentSection) {
+                document.querySelectorAll('.toc-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Show/hide back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Back to top functionality
+        document.getElementById('backToTop').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>
